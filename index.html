@@ -804,7 +804,7 @@ nav{padding:.85rem 1.1rem}
             <div class="form-success-icon">✦</div>
             <h3>Thank You!</h3>
             <p>Your consultation request has been received. A member of the JARNEL team will be in touch within 24 business hours.</p>
-            <button class="form-submit" style="margin-top:1.5rem;border:none;cursor:pointer" onclick="document.getElementById('form-success').style.display='none';document.getElementById('jarnel-contact-form').style.display='flex'">Send Another Request</button>
+            <button class="form-submit" style="margin-top:1.5rem;border:none;cursor:pointer" onclick="resetContactForm()">Send Another Request</button>
           </div>
         </div>
 
@@ -1034,6 +1034,19 @@ function switchTab(btn,key){
   },220);
 }
 
+/* Reset contact form to send another request */
+function resetContactForm(){
+  const form = document.getElementById('jarnel-contact-form');
+  const btn = document.getElementById('form-submit-btn');
+  form.reset();
+  form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+  btn.textContent = 'Request Consultation';
+  btn.disabled = false;
+  document.getElementById('form-error-banner').style.display = 'none';
+  document.getElementById('form-success').style.display = 'none';
+  form.style.display = 'flex';
+}
+
 /* Formspree AJAX submission */
 const contactForm = document.getElementById('jarnel-contact-form');
 if(contactForm){
@@ -1069,6 +1082,8 @@ if(contactForm){
       if(res.ok){
         contactForm.style.display = 'none';
         document.getElementById('form-success').style.display = 'block';
+        btn.textContent = 'Request Consultation';
+        btn.disabled = false;
       } else {
         const json = await res.json().catch(()=>({}));
         errorBanner.style.display = 'block';
